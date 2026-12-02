@@ -31,18 +31,37 @@ class Recipe {
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe(
-      id: json['id'] as int,
-      name: json['name'] as String,
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      name: json['name'] as String? ?? '',
       cuisine: json['cuisine'] as String? ?? '-',
       difficulty: json['difficulty'] as String? ?? '-',
-      prepTimeMinutes: json['prepTimeMinutes'] as int? ?? 0,
-      cookTimeMinutes: json['cookTimeMinutes'] as int? ?? 0,
-      servings: json['servings'] as int? ?? 1,
-      caloriesPerServing: json['caloriesPerServing'] as int? ?? 0,
-      rating: (json['rating'] as num? ?? 0).toDouble(),
+      prepTimeMinutes: (json['prepTimeMinutes'] as num?)?.toInt() ?? 0,
+      cookTimeMinutes: (json['cookTimeMinutes'] as num?)?.toInt() ?? 0,
+      servings: (json['servings'] as num?)?.toInt() ?? 1,
+      caloriesPerServing: (json['caloriesPerServing'] as num?)?.toInt() ?? 0,
+      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
       image: json['image'] as String? ?? '',
       ingredients: List<String>.from(json['ingredients'] as List? ?? const []),
       instructions: List<String>.from(json['instructions'] as List? ?? const []),
     );
+  }
+
+  /// Kebalikan fromJson: objek menjadi Map yang dapat di-jsonEncode.
+  /// Dipakai untuk menyimpan seluruh resep di database (Modul 9).
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'cuisine': cuisine,
+      'difficulty': difficulty,
+      'prepTimeMinutes': prepTimeMinutes,
+      'cookTimeMinutes': cookTimeMinutes,
+      'servings': servings,
+      'caloriesPerServing': caloriesPerServing,
+      'rating': rating,
+      'image': image,
+      'ingredients': ingredients,
+      'instructions': instructions,
+    };
   }
 }
