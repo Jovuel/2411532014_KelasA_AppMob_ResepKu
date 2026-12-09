@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resepku/providers/favorite_provider.dart';
 import 'package:resepku/providers/settings_provider.dart';
+import 'package:resepku/services/auth_service.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -39,6 +40,7 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
+    final email = context.read<AuthService>().currentEmail;
     final favoriteCount = context.watch<FavoriteProvider>().count;
 
     return Scaffold(
@@ -73,6 +75,23 @@ class SettingsPage extends StatelessWidget {
             leading: Icon(Icons.info_outline),
             title: Text('Pengaturan tersimpan di HP'),
             subtitle: Text('Pilihan tetap ada walaupun aplikasi ditutup.'),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.account_circle_outlined),
+            title: Text(email ?? '-'),
+            subtitle: const Text('Akun yang sedang masuk'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('Keluar'),
+            onTap: () {
+              final auth = context.read<AuthService>();
+              // Tutup semua halaman di atas AuthGate, lalu logout.
+              // AuthGate otomatis menampilkan LoginPage.
+              Navigator.of(context).popUntil((route) => route.isFirst);
+              auth.signOut();
+            },
           ),
         ],
       ),
